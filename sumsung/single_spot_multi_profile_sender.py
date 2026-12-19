@@ -33,7 +33,7 @@ from selenium.common.exceptions import (
     ElementClickInterceptedException,
     ElementNotInteractableException,
 )
-import num_fetcher  # from misc/num_fetcher.py
+import misc.num_fetcher as num_fetcher  # from misc/num_fetcher.py
 
 # ----------------- Configuration -----------------
 OKX_PHONE_URL        = "https://v3.account.samsung.com/dashboard/security/phone"
