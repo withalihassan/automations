@@ -56,7 +56,7 @@ except Exception:
 
 # ---------------- Config ----------------
 OKX_PHONE_URL = "https://v3.account.samsung.com/dashboard/security/phone"
-CHROME_MAJOR_VERSION = 144
+CHROME_MAJOR_VERSION = 159
 FIXED_PASSWORD = "@Smsng#860"
 DEFAULT_WAIT_SECONDS = 25
 SCREENSHOT_ON_ERROR = True
@@ -391,6 +391,15 @@ def fill_signup_form(driver, email):
         return False
 
     human_delay(0.5, 0.9)
+
+    #Some Times Zip code also appears, so we need to fill it if present by using random zip code
+    try:
+        zip_input = driver.find_element(By.ID, "zipCode")
+        if zip_input.is_displayed() and zip_input.is_enabled():
+            random_zip = str(random.randint(10000, 99999))
+            human_type(zip_input, random_zip)
+    except NoSuchElementException:
+        pass
     return True
 
 # ---------- OTP entry ----------
@@ -519,7 +528,13 @@ def worker_thread(spot: str, profile: str, email_row: Dict[str, Any], auto_close
                 take_screenshot(driver, f"spot{spot}_profile{profile}_create_account_error.png")
             wait_for_user_close(driver, poll_interval=2, max_wait=auto_close_timeout, tag=tag)
             return
-
+        #New update sometimes Age check button appears, so we need to click it Selector. is button[data-log-id="create-account-for-myself"]
+        try:
+            age_check_btn = WebDriverWait(driver, 5).until(EC.element_to_be_clickable((By.CSS_SELECTOR, 'button[data-log-id="create-account-for-myself"]')))
+            safe_action_click(driver, age_check_btn)
+            human_delay(0.5, 1.0)
+        except Exception:
+            pass
         # 2) Ensure checkbox
         if not ensure_checkbox_checked_before_agree_with_retries(driver, tag=tag):
             print(f"{tag} ERROR: checkbox could not be checked after retries.")

@@ -22,7 +22,7 @@ from typing import Any, Dict, List
 from html.parser import HTMLParser
 
 API_BASE = os.getenv("SMTP_DEV_BASE", "https://api.smtp.dev")
-API_KEY = os.getenv("SMTP_DEV_API_KEY", "smtplabs_wu9je5CiV6ezxoELcmk2MYehAzh918uSqK75w7YvjZsRrWRH")
+API_KEY = os.getenv("SMTP_DEV_API_KEY", "smtplabs_2rttuA8QoZuqdiVVbL9ixLJuUU4Vmck3mya4TkAW4RRMeZtc")
 EMAIL = os.getenv("SMTP_DEV_EMAIL", "okx-406001@one.techsolver.site")
 PASSWORD = os.getenv("SMTP_DEV_PASSWORD", "04414ec63f88afe710a3cf785cfb323d")
 
